@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Signature check</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M3 21c6-14 9-14 8-5s3 6 6 0 4-3 4 0 4 2 8-2' fill='none' stroke='%232450c8' stroke-width='3' stroke-linecap='round'/></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Signature check</h1>
+    <div class="examples" role="group" aria-label="Load an example">
+      <span>Try an example:</span>
+      <button type="button" data-example="genuine">Genuine</button>
+      <button type="button" data-example="forged">Skilled forgery</button>
+      <button type="button" data-example="other">Someone else</button>
+      <label>
+        <span class="visually-hidden">Example script</span>
+        <select id="script">
+          <option value="cedar">Latin script</option>
+          <option value="bengali">Bengali</option>
+          <option value="hindi">Hindi</option>
+        </select>
+      </label>
+    </div>
+  </header>
+
+  <main>
+    <section class="inputs" aria-label="Signatures">
+      <div class="group" id="known-group">
+        <h2>Known signatures</h2>
+        <p>Add one to five you know are real. More makes the check more reliable.</p>
+        <ul id="known"></ul>
+        <div class="add" data-target="known">
+          <button type="button" data-action="draw">Draw</button>
+          <button type="button" data-action="file">Choose images</button>
+          <span>or drop them here</span>
+        </div>
+      </div>
+      <div class="group" id="questioned-group">
+        <h2>Signature to check</h2>
+        <div id="questioned"></div>
+        <div class="add" data-target="questioned">
+          <button type="button" data-action="draw">Draw</button>
+          <button type="button" data-action="file">Choose image</button>
+          <span>or drop it here</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="table" aria-label="Comparison">
+      <div class="surface" id="surface">
+        <canvas id="overlay" width="1536" height="384" role="img" aria-label="No comparison yet"></canvas>
+        <p id="empty">Add a known signature and one to check. They’ll be laid over each other here.</p>
+      </div>
+      <div class="view" id="view" hidden>
+        <ul class="legend">
+          <li><i class="swatch known"></i>Known</li>
+          <li><i class="swatch questioned"></i>To check</li>
+          <li><i class="swatch differs"></i>Strokes that don’t match</li>
+        </ul>
+        <div class="segments" role="group" aria-label="Layout">
+          <button type="button" data-layout="over" aria-pressed="true">Overlaid</button>
+          <button type="button" data-layout="apart" aria-pressed="false">One above the other</button>
+        </div>
+      </div>
+
+      <div id="result" aria-live="polite" hidden>
+        <h2 id="verdict"></h2>
+        <p id="reason"></p>
+        <p id="truth" hidden></p>
+        <figure>
+          <svg id="ruler" role="img" aria-labelledby="ruler-caption"></svg>
+          <figcaption id="ruler-caption">How this score compares with forgeries and genuine signatures from people the model never trained on.</figcaption>
+        </figure>
+      </div>
+      <p id="error" role="alert" hidden></p>
+      <p class="limits">A screening aid, not proof. The model learned from pen signatures scanned on paper, so results for signatures drawn on a screen are less reliable. Images stay on this computer.</p>
+    </section>
+  </main>
+
+  <dialog id="pad" aria-labelledby="pad-title">
+    <h2 id="pad-title">Draw a signature</h2>
+    <canvas id="pad-canvas" width="1440" height="480" aria-label="Drawing area"></canvas>
+    <div class="pad-actions">
+      <button type="button" id="pad-clear">Clear</button>
+      <button type="button" id="pad-cancel">Cancel</button>
+      <button type="button" id="pad-use" class="primary" disabled>Use signature</button>
+    </div>
+  </dialog>
+  <input type="file" id="file" accept="image/*" hidden>
+  <script src="app.js" type="module"></script>
+</body>
+</html>
