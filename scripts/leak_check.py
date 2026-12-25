@@ -7,7 +7,7 @@ scans and then on this project's preprocessed ink maps. 50% is chance.
 
 import numpy as np
 
-from sigverify.data import list_members, load, read_raw, split_writers
+from chirograph.data import list_members, load, read_raw, split_writers
 
 
 def statistics(image: np.ndarray, dark_ink: bool) -> list[float]:

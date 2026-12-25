@@ -19,7 +19,7 @@ import numpy as np
 
 from .preprocess import HEIGHT, WIDTH, normalize
 
-DATA_DIR = Path(os.environ.get("SIGVERIFY_DATA", ".data"))
+DATA_DIR = Path(os.environ.get("CHIROGRAPH_DATA", ".data"))
 DATASETS = ("bengali", "hindi", "cedar")
 
 # Writers per split. BHSig260 test sizes (50 and 60) match SigNet and later papers;
@@ -128,10 +128,10 @@ def build_cache(data_dir: Path = DATA_DIR) -> Path:
 def load(data_dir: Path = DATA_DIR) -> Signatures:
     path = data_dir / "signatures.npz"
     if not path.exists():
-        raise FileNotFoundError(f"{path} is missing; run `python -m sigverify.data` first")
+        raise FileNotFoundError(f"{path} is missing; run `python -m chirograph.data` first")
     with np.load(path) as arrays:
         signatures = Signatures(**{k: arrays[k] for k in Signatures.__dataclass_fields__})
-    assert signatures.images.shape[1:] == (HEIGHT, WIDTH), "stale cache: rebuild with `python -m sigverify.data`"
+    assert signatures.images.shape[1:] == (HEIGHT, WIDTH), "stale cache: rebuild with `python -m chirograph.data`"
     return signatures
 
 

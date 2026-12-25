@@ -8,4 +8,4 @@ mkdir -p .data/raw
 [ -f .data/raw/BHSig260.zip ] || uv run gdown 0B29vNACcjvzVc1RfVkg5dUh2b1E -O .data/raw/BHSig260.zip
 [ -f .data/raw/cedar.zip ] || curl -fL -o .data/raw/cedar.zip \
   "https://huggingface.co/datasets/SignatureDetectionGroups/signature-verification-data/resolve/main/cedardataset.zip"
-uv run python -m sigverify.data
+uv run python -m chirograph.data

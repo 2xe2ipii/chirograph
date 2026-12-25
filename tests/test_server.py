@@ -7,8 +7,8 @@ import pytest
 import torch
 from fastapi.testclient import TestClient
 
-from sigverify.models import StrokeMatch
-from sigverify.server import create_app
+from chirograph.models import StrokeMatch
+from chirograph.server import create_app
 from tests.test_core import drawing
 
 
@@ -57,5 +57,5 @@ def test_bad_images_get_a_useful_message(client, references, questioned, message
 
 
 def test_page_is_served(client):
-    assert "Signature check" in client.get("/").text
+    assert "<h1>Chirograph</h1>" in client.get("/").text
     assert client.get("/app.js").status_code == 200

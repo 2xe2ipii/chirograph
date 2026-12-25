@@ -16,7 +16,7 @@ __pycache__/
 # Jupyter
 .ipynb_checkpoints/
 
-# sigverify
+# chirograph
 .venv/
 .data/
 runs/

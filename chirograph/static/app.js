@@ -154,7 +154,7 @@ async function call(url, options) {
   try {
     response = await fetch(url, options);
   } catch {
-    throw new Error("The checker isn’t running. Start it again with “python -m sigverify.server”.");
+    throw new Error("The checker isn’t running. Start it again with “python -m chirograph.server”.");
   }
   const body = await response.json().catch(() => ({}));
   if (!response.ok) throw new Error(typeof body.detail === "string" ? body.detail : "The check failed. Try different images.");
