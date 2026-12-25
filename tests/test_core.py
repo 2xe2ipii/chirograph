@@ -4,7 +4,7 @@ import pytest
 import torch
 from torch import nn
 
-from sigverify import data, evaluate, metrics, models, preprocess, synthetic, train
+from chirograph import data, evaluate, metrics, models, preprocess, synthetic, train
 
 
 def drawing(background=255, ink=0, noise=0, seed=0, width=3):

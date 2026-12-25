@@ -1,4 +1,9 @@
-# Signature verification: beyond SigNet
+# Chirograph
+
+**Writer-independent offline signature verification by local stroke matching**
+
+A chirograph was a medieval contract written twice on one parchment and cut apart. It was proved genuine by
+checking that the halves matched.
 
 Given a few signatures you know are real, is this new one genuine or forged? The model works for
 people it has never seen, runs on a laptop, and comes with a local web app that shows which
@@ -54,9 +59,9 @@ Needs [uv](https://docs.astral.sh/uv/) and Python 3.11 or newer.
 ```bash
 uv sync
 scripts/download_data.sh                                             # about 300 MB, then preprocessing
-uv run python -m sigverify.train --steps 2500 --out runs/strokematch
-uv run python -m sigverify.evaluate runs/strokematch                 # test results, and calibrates the app
-uv run python -m sigverify.server                                    # http://127.0.0.1:8000
+uv run python -m chirograph.train --steps 2500 --out runs/strokematch
+uv run python -m chirograph.evaluate runs/strokematch                 # test results, and calibrates the app
+uv run python -m chirograph.server                                    # http://127.0.0.1:8000
 ```
 
 In the app, add one to five known signatures and one to check, by uploading, dropping or drawing.
@@ -68,15 +73,15 @@ Run the tests with `uv run pytest`.
 
 ## How it works
 
-1. **Preprocessing** (`sigverify/preprocess.py`) reduces every image to a clean ink map: even out the
+1. **Preprocessing** (`chirograph/preprocess.py`) reduces every image to a clean ink map: even out the
    lighting, separate ink from paper, drop specks, crop, and centre without distorting the shape.
-2. **Model** (`sigverify/models.py`). An ImageNet-pretrained ResNet-18 gives each signature one global
+2. **Model** (`chirograph/models.py`). An ImageNet-pretrained ResNet-18 gives each signature one global
    vector and a grid of local stroke features. To compare two signatures, every inked patch looks for
    its best match near the same place in the other. Average patch agreement and global similarity
    combine into one score.
-3. **Training** (`sigverify/train.py`). Each batch holds several writers' genuine and forged
+3. **Training** (`chirograph/train.py`). Each batch holds several writers' genuine and forged
    signatures, and learns from every pair among them, including the most confusable signatures of
-   *different* people. Procedurally drawn writers (`sigverify/synthetic.py`) teach it that unusual
+   *different* people. Procedurally drawn writers (`chirograph/synthetic.py`) teach it that unusual
    marks can differ too.
 4. **Decision**. The threshold comes from separate validation writers, never from test writers.
 

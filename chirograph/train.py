@@ -1,4 +1,4 @@
-"""Train a verifier: ``python -m sigverify.train --model strokematch --out runs/strokematch``."""
+"""Train a verifier: ``python -m chirograph.train --model strokematch --out runs/strokematch``."""
 
 from __future__ import annotations
 

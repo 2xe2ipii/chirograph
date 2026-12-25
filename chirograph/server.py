@@ -1,4 +1,4 @@
-"""Local web app: ``python -m sigverify.server`` then open http://127.0.0.1:8000."""
+"""Local web app: ``python -m chirograph.server`` then open http://127.0.0.1:8000."""
 
 from __future__ import annotations
 
@@ -145,7 +145,7 @@ def create_app(run: Path) -> FastAPI:
         state["verifier"], state["examples"] = Verifier(run), Examples()
         yield
 
-    app = FastAPI(title="Signature check", lifespan=lifespan)
+    app = FastAPI(title="Chirograph", lifespan=lifespan)
 
     @app.post("/api/compare")
     def compare(request: CompareRequest) -> dict:
@@ -164,11 +164,11 @@ def create_app(run: Path) -> FastAPI:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--run", type=Path, default=Path(os.environ.get("SIGVERIFY_RUN", "runs/strokematch")))
+    parser.add_argument("--run", type=Path, default=Path(os.environ.get("CHIROGRAPH_RUN", "runs/strokematch")))
     parser.add_argument("--port", type=int, default=8000)
     args = parser.parse_args()
     if not (args.run / "calibration.json").exists():
-        parser.error(f"{args.run} has no calibrated model; train one, then run `python -m sigverify.evaluate {args.run}`")
+        parser.error(f"{args.run} has no calibrated model; train one, then run `python -m chirograph.evaluate {args.run}`")
     uvicorn.run(create_app(args.run), host="127.0.0.1", port=args.port, log_level="warning")
 
 

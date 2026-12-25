@@ -9,8 +9,8 @@ from pathlib import Path
 
 import numpy as np
 
-from sigverify.data import DATASETS
-from sigverify.metrics import eer
+from chirograph.data import DATASETS
+from chirograph.metrics import eer
 
 
 def main(first: Path, second: Path, rounds: int = 1000) -> None:

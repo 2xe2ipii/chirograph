@@ -1,4 +1,4 @@
-"""Score a checkpoint on writers it has never seen: ``python -m sigverify.evaluate runs/strokematch``.
+"""Score a checkpoint on writers it has never seen: ``python -m chirograph.evaluate runs/strokematch``.
 
 The threshold always comes from *validation* writers. The EER is also reported, because that is
 what papers publish, but it is an oracle number: it picks its threshold on the test pairs.
