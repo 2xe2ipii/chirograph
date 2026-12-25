@@ -62,6 +62,8 @@ uv run python -m sigverify.server                                    # http://12
 In the app, add one to five known signatures and one to check, by uploading, dropping or drawing.
 Everything runs locally and no image leaves your computer.
 
+For an illustrated explanation of what this is and how it was built, open `docs/index.html` in a browser.
+
 Run the tests with `uv run pytest`.
 
 ## How it works
@@ -118,6 +120,9 @@ writer 123's genuine files are misnamed as writer 124, so writers are identified
   probably help more than a bigger model.
 - **Pen on paper only.** All real training data is scanned pen signatures. Signatures drawn with a mouse or
   finger work in the app, but their accuracy hasn't been measured.
+- **Image size and margins nudge the score.** On 104 signatures from validation writers, enlarging, shrinking or
+  adding margins moved 2 to 5 across the cut-off per change. None went straight from "Likely genuine" to
+  "Likely forged". Scan at a similar size and crop where you can.
 - **One training run.** The intervals cover the choice of test people, not the randomness of training.
 - **Validation was optimistic.** Bengali EER was 1.5% on 8 validation writers and 8.0% on 50 test writers.
   Judge changes on many writers.
