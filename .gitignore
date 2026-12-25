@@ -15,3 +15,10 @@ __pycache__/
 
 # Jupyter
 .ipynb_checkpoints/
+
+# sigverify
+.venv/
+.data/
+runs/
+*.egg-info/
+.pytest_cache/
